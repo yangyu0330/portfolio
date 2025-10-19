@@ -1,7 +1,16 @@
 const fetch = require('node-fetch')
-const TOKEN =
-  process.env.NOTION_API_KEY ||
-  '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'
+
+// 🚨 하드코딩된 토큰을 제거하고 환경 변수가 없는 경우 에러를 발생시킵니다.
+const TOKEN = process.env.NOTION_API_KEY
+
+// 환경 변수 검증 추가:
+if (!TOKEN) {
+  console.error(
+    '🚫 NOTION_API_KEY 환경 변수가 설정되지 않았습니다. .env.local 파일을 확인하세요.'
+  )
+  process.exit(1)
+}
+
 ;(async () => {
   try {
     const res = await fetch(
